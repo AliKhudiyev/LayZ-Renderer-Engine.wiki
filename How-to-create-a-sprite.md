@@ -29,11 +29,8 @@ auto line = new Line(LYZ_COORD2(0.0, 0.0), LYZ_COORD2(1.0, 1.0));
 **Rectangle** renderable is constructed by taking a single vertex position, width, height and a corner type.
 
 ```
-auto rectangle = new Rectangle(LYZ_COORD2(0.0, 0.0), 1.0, 1.0, RectCorn::UL);
-// UL - Upper Left
-// UR - Upper Right
-// BL - Bottom Left
-// BR - Bottom Right
+auto rectangle = new Rectangle(LYZ_COORD2(0.0, 0.0), 1.0, 1.0);
+// The position given to the Rectangle is the upper left corner of a constructed rectangle
 ```
 
 ## Circle
