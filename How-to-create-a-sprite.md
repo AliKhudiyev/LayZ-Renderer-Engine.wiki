@@ -8,35 +8,60 @@ auto renderable3D = new Renderable(coords3D);
 ```
 
 The class provides some primitives listed below:
+- **Point** renderable
 - **Line** renderable
 - **Triangle** renderable
 - **Rectangle** renderable
 - **Circle** renderable
 
-## Line
-**Line** renderable is constructed by taking two vertex positions.
+## **Point**
+**Point** renderable is constructed by taking a position and size. A point is a square, however, in the case of drawing a circular point it can be set either in the constructor or with the help of a function called *makeCircular*.
 
 ```
-auto line = new Line(LYZ_COORD2(0.0, 0.0), LYZ_COORD2(1.0, 1.0));
+auto point1 = Point(0.0, 0.0, 1.0);
+auto point2 = Point(0.0, 0.0, 1.0, LYZ_POINT_CIRCULAR);
+
+auto point3 = Point(0.0, 0.0, 1.0, LYZ_POINT_CIRCULAR);
+point3->makeCircular(false);
+```
+
+## Line
+**Line** renderable is constructed by taking two vertex positions and an optional thickness. The thickness can also be set with the help of a function called *setThickness*.
+
+```
+auto line1 = new Line(0.0, 0.0, 1.0, 1.0);        // thickness is set to 1.0 by default
+auto line2 = new Line(0.0, 0.0, 1.0, 1.0, 2.0);   
+
+auto line3 = new Line(0.0, 0.0, 1.0, 1.0, 2.0);
+line3->setThickness(0.5);
 ```
 
 ## Triangle
-**Triangle** renderable can be constructed in a couple of ways:
+**Triangle** renderable can be constructed in several ways:
 - By taking positions of three vertices
-- By taking a line and a height(draw from the middle of the line perpendicularly)
-
-## Rectangle
-**Rectangle** renderable is constructed by taking a single vertex position, width, height and a corner type.
+- By taking a center point and a base length and a side length (isosceles triangle)
+- By taking a center point and a length (equilateral triangle)
 
 ```
-auto rectangle = new Rectangle(LYZ_COORD2(0.0, 0.0), 1.0, 1.0);
+auto triangle1 = new Triangle(-0.5, 0.0, 0.0, 0.5, 0.5, 0.0);  
+auto triangle2 = new Triangle(0.0, 0.0, 0.5, 1.0);             // isosceles
+auto triangle3 = new Triangle(0.0, 0.0, 1.0);                  // equilateral
+```
+
+## Rectangle
+**Rectangle** renderable can be constructed in several ways:
+- By taking 4 vertex positions
+- By taking a single vertex position, width and height.
+
+```
+auto rectangle1 = new Rectangle(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5);
+auto rectangle2 = new Rectangle(0.0, 0.0, 1.0, 1.0);
 // The position given to the Rectangle is the upper left corner of a constructed rectangle
 ```
 
 ## Circle
-**Circle** renderable is constructed by taking a center position, radius and a level of smoothness.
+**Circle** renderable is constructed by taking a center position, radius and a level of smoothness(optional, by default it is set to 0.5).
 
 ```
-auto circle = new Circle(LYZ_COORD2(0.0, 0.0), 1.0, 0.5);
-// Smoothness level : 0.0 - 1.0
+auto circle = new Circle(0.0, 0.0, 1.0, 0.75);   // Smoothness level : 0.0 - 1.0
 ```
