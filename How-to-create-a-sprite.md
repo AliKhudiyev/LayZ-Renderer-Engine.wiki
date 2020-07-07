@@ -1,8 +1,19 @@
 # Renderables
 
-**Renderable** class is responsible for all renderable objects in the *LayZ* renderer engine. Any renderable is constructed from the given vertex positions.
+**Renderable** class is responsible for all renderable objects in the *LayZ* renderer engine. Any renderable is constructed from the given vertex positions. The vertex positions have to follow each other in consecutive order.
 
 ```
+vector<coord2_t> coords2D {
+   LYZ_COORD2(0.0, 0.0),
+   LYZ_COORD2(1.0, 1.0),
+   LYZ_COORD2(1.0, 0.0)
+};
+vector<coord3_t> coords3D {
+   LYZ_COORD2(0.0, 0.0, 0.0),
+   LYZ_COORD2(1.0, 1.0, 0.0),
+   LYZ_COORD2(1.0, 0.0, 0.0)
+};
+
 auto renderable2D = new Renderable(coords2D);
 auto renderable3D = new Renderable(coords3D);
 ```
