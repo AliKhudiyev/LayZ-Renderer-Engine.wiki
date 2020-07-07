@@ -15,7 +15,7 @@ The class provides some primitives listed below:
 - **Circle** renderable
 
 ## **Point**
-**Point** renderable is constructed by taking a position and size. A point is a square, however, in the case of drawing a circular point it can be set either in the constructor or with the help of a function called *makeCircular*.
+**Point** renderable is constructed by taking a position and size. A point is a square, however, in the case of drawing a circular point it can be set either in the constructor or with the help of a function called *makeCircular(bool)*.
 
 ```
 auto point1 = Point(0.0, 0.0, 1.0);
@@ -26,7 +26,7 @@ point3->makeCircular(false);
 ```
 
 ## Line
-**Line** renderable is constructed by taking two vertex positions and an optional thickness. The thickness can also be set with the help of a function called *setThickness*.
+**Line** renderable is constructed by taking two vertex positions and an optional thickness. The thickness can also be set with the help of a function called *setThickness(float)*.
 
 ```
 auto line1 = new Line(0.0, 0.0, 1.0, 1.0);        // thickness is set to 1.0 by default
@@ -60,8 +60,10 @@ auto rectangle2 = new Rectangle(0.0, 0.0, 1.0, 1.0);
 ```
 
 ## Circle
-**Circle** renderable is constructed by taking a center position, radius and a level of smoothness(optional, by default it is set to 0.5).
+**Circle** renderable is constructed by taking a center position, radius and a level of smoothness(optional, by default it is set to 0.5). The level of smoothness can also be set with the help of a function called *setSmoothness(float)*.
 
 ```
-auto circle = new Circle(0.0, 0.0, 1.0, 0.75);   // Smoothness level : 0.0 - 1.0
+auto circle1 = new Circle(0.0, 0.0, 1.0, 0.75);   // Smoothness level : 0.0 - 1.0
+auto circle2 = new Circle(0.0, 0.0, 1.0);
+circle2->setSmoothness(0.25);
 ```
