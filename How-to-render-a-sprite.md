@@ -1,3 +1,0 @@
-# Sprite rendering
-
-*COMING SOON!*
