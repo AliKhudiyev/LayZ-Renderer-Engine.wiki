@@ -1,14 +1,16 @@
 # Renderers
 
-There are two renderer types supported in the engine:
-- 2D renderer
-- 3D renderer
+There are three renderers supported in the engine:
+- Batch renderer
+- Instance renderer
+- Pixel renderer
 
 To get any type of renderer that you want to use to draw something on the screen there is a [pseudo-virtual static] function called **getRenderer** which gives the pointer to the demanded renderer.
 
 ```
-auto renderer2D = Renderer2D::getRenderer();
-auto renderer3D = Renderer3D::getRenderer();
+auto renderer = Renderer::getRenderer();
+auto instanceRenderer = InstanceRenderer::getRenderer();
+auto pixelRenderer = PixelRenderer::getRenderer();
 ```
 
 All usable renderers are the children of an abstract renderer class which has generalized functions to ease developer's work. Not to mention, all renderers(except instance renderer) also use the batching technique to boost up the run-time performance. The list below shows some useful functions which are essential for rendering stuff:
@@ -16,17 +18,19 @@ All usable renderers are the children of an abstract renderer class which has ge
 - **draw** function - used to draw all the sprites [previously stored] in the "renderer memory".
 
 ```
-renderer2D->store(renderable2D);
-renderer2D()->draw();
+auto renderable = new Renderable(...);
+
+renderer->store(renderable);
+renderer->draw();
 ```
 
 ## 2D Rendering
-To render 2D objects there are two renderers available:
-- **Renderer2D**
+To render 2D objects all three renderers are available:
+- **Renderer**
 - **InstanceRenderer**
 - **PixelRenderer**
 
-### Renderer2D
+### Renderer
 This renderer is to render any type of 2D object on the screen. It is assumed that this renderer won't use depth or z-value for rendering, however, the depth of 2D objects can be modified as well in case they are to be rendered in 3D space.
 
 ### InstanceRenderer
@@ -36,7 +40,12 @@ This renderer is to render any type of 2D object on the screen. It is assumed th
 *PixelRenderer* is a child of *Renderer2D* and it is to simulate js-like rendering environment where a user can get pixel space and modify them as needed. Available functions are listed below:
 - **setPixelAt** function - used to set a pixel color at a given pixel index or position defined in pixel space.
 - **getPixelAt** function - used to sample a pixel at a given pixel index or position defined in pixel space.
-- **updatePixels** or **draw** function - used to draw set pixels on the screen.
+
+```
+pixelRenderer->setPixelAt(0, 0, LYZ_COLOR3(0.0, 1.0, 1.0));
+auto sample = pixelRenderer->getPixelAt(0, 0);
+```
 
 ## 3D Rendering
-To render 3D objects there is the renderer called **Renderer3D**.
+To render 3D objects there is only one renderer available:
+- **Renderer**
