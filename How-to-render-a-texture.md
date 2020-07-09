@@ -25,6 +25,10 @@ triangle->unsetTexture();
 triangle->setTexture(LYZ_NO_TEXTURE);
 ```
 
+It has to be also mentioned that if there is an already set texture the sprite will be rendered with only that texture without its color and if no texture is applied then it will be rendered with its color.
+
+*Note:* If no color is given to a sprite then by default it is going to be rendered black.
+
 ## Applying a texture
 While applying a texture to a 2D sprite the process goes as follows:
 1. Put the most left corner of the sprite in the left corner of the texture
