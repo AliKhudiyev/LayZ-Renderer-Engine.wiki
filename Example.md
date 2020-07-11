@@ -2,6 +2,8 @@
 
 *COMING SOON!*
 
+Shader -> Renderer -> Camera -> Scene
+
 ```
 #include <layz.h>
 
