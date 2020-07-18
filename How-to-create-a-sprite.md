@@ -67,7 +67,14 @@ auto triangle3 = new Triangle(0.0, 0.0, 1.0);                  // equilateral
 ```
 auto rectangle1 = new Rectangle(-0.5, -0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5);
 auto rectangle2 = new Rectangle(0.0, 0.0, 1.0, 1.0);
-// The position given to the Rectangle is the upper left corner of a constructed rectangle
+/* 
+* The position given to the Rectangle is the upper left corner of a constructed rectangle
+* when the coordinate system is defined as follows:
+* 1. The bottom of the screen is -1 and the top side is 1 on OY axis
+* 2. The left of the screen is -1 and the right side is 1 on OX axis
+*
+* So, when the OY axis is reverted upside-down it is going to be the bottom left corner of the rectangle!
+*/
 ```
 
 ## Circle
