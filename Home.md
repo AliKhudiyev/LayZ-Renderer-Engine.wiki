@@ -10,6 +10,12 @@ To install the engine download the source code from the GitHub page(click [here]
 2. Use precompiled binaries for Linux/MacOS/Windows
 
 ### Linux installation
+Type in the terminal:
+
+```
+sudo apt-get install libglfw3-dev
+sudo apt-get install libglew-dev
+```
 
 To build the project from scratch open up the terminal from the project folder and use the commands below:
 
@@ -23,9 +29,23 @@ To use precompiled binaries all you need to do is to link the libraries with you
 
 ### MacOS installation
 
-*COMING SOON!*
+You should install [brew](https://brew.sh/) first and then type in the terminal:
+
+```
+brew install glfw3
+brew install glew
+```
+
+To build the project from scratch open up the terminal from the project folder and use the commands below:
+
+```
+cd build
+cmake ..
+make
+```
 
 ### Windows installation
+Don't do anything and it'll be all fine someday... (Because project contains precompiled binaries and include files for windows already :))
 
 If you are using *Visual Studio* then you can just load the project in there and build it from scratch. However, if you are using another IDE such as CLion then you have to run the CMake after loading the project in the IDE. After running the CMake you have to run the makefile and it will build the project from scratch.
 
