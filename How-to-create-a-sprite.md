@@ -81,7 +81,36 @@ auto rectangle2 = new Rectangle(0.0, 0.0, 1.0, 1.0);
 **Circle** renderable is constructed by taking a center position, radius and a level of smoothness(optional, by default it is set to 0.5). The level of smoothness can also be set with the help of a function called *setSmoothness(float)*.
 
 ```
-auto circle1 = new Circle(0.0, 0.0, 1.0, 0.75);   // Smoothness level : 0.0 - 1.0
+auto circle1 = new Circle(0.0, 0.0, 1.0);
+// Smoothness level is adjusted automatically.
+
 auto circle2 = new Circle(0.0, 0.0, 1.0);
-circle2->setSmoothness(0.25);
+circle2->setSmoothness(0.25);   // Smoothness level : 0.0 - 1.0
+
+// or you can use setNVertices() function
+circle2->setNVertices(30);
 ```
+
+Actually by using _Circle_ class any "_n_-tagon" can be rendered. For this purpose, it is recommended to use the function called **setNVertices(unsigned nvertices)**:
+
+```
+auto octagon = new Circle(0.0, 0.0, 1.0);
+octagon->setNVertices(6);   // since octagon has 6 vertices
+```
+
+## Renderable attributes
+There are several attributes that can be set for any renderable. They are listed below:
+
+- coordinate(s)
+- color
+- texture
+- depth or z-value
+- color (un)filling
+
+The functions to set these attributes are listed below:
+
+- **setCoordAt(unsigned index, const coord_t& coord) / setCoords(const vector<coord_t>& coords)**
+- **setColor(const color_t& color)**
+- **setTexture(const Texture\* texture) / unsetTexture()**
+- **setDepth(float depth)**
+- **noFill(bool fill = false)**
