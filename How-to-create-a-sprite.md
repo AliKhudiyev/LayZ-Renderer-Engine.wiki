@@ -17,13 +17,20 @@ vector<coord3_t> coords3D {
 auto renderable2D = new Renderable(coords2D);
 auto renderable3D = new Renderable(coords3D);
 ```
-
-The class provides some primitives listed below:
+The class provides some 2D primitives listed below:
 - **Point** renderable
 - **Line** renderable
 - **Triangle** renderable
 - **Rectangle** renderable
 - **Circle** renderable
+
+It is also able to render some 3D primitives:
+- **Cuboid** renderable
+- **Tetrahedron** renderable
+- **Pyramid** renderable
+- **Cone** renderable
+- **Cylinder** renderable
+- **Sphere** renderable
 
 ## **Point**
 **Point** renderable is constructed by taking a position and size. A point is a square, however, in the case of drawing a circular point it can be set either in the constructor or with the help of a function called *makeCircular(bool)*.
@@ -97,6 +104,53 @@ Actually by using _Circle_ class any "_n_-tagon" can be rendered. For this purpo
 auto octagon = new Circle(0.0, 0.0, 1.0);
 octagon->setNVertices(6);   // since octagon has 6 vertices
 ```
+
+## Cuboid
+**Cuboid** can be constructed by taking one vertex position, width, height and depth.
+
+```
+auto cuboid = new Cuboid(0.0, 0.0, 0.0, 1.0, 1.0, 1.0);
+```
+
+## Tetrahedron
+**Tetrahedron** can be constructed by taking the vertex position of its upper tip and height.
+
+```
+auto tetrahedron = new Tetrahedron(0.0, 0.0, 0.0, 1.0);
+```
+
+## Pyramid
+**Pyramid** can be constructed by taking the vertex position of its upper tip, height and an optional base-length.
+
+```
+auto pyramid1 = new Pyramid(0.0, 0.0, 0.0, 1.0);        // by default, base-length = height
+auto pyramid2 = new Pyramid(0.0, 0.0, 0.0, 1.0, 2.0);   // height = 1.0, base-length = 2.0
+```
+
+## Cone
+**Cone** can be constructed by taking the center position of its base, radius and height.
+
+```
+auto cone = new Cone(0.0, 0.0, 0.0, 1.0, 1.0);
+
+// the level of smoothness can also be set explicitly
+cone->setSmoothness(0.5);
+cone->setNVertices(30);
+```
+
+## Cylinder
+**Cylinder** can be constructed by taking the vertex position of its center of mass, radius and height.
+
+```
+auto cylinder = new Cylinder(0.0, 0.0, 0.0, 1.0, 1.0);
+
+// the level of smoothness can also be set explicitly
+cylinder->setSmoothness(0.5);
+cylinder->setNVertices(30);
+```
+
+## Sphere
+*Coming Soon...*
 
 ## Renderable attributes
 There are several attributes that can be set for any renderable. They are listed below:
